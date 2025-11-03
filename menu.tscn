@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvcbp4e3qiq12"]
+
+[ext_resource type="Script" uid="uid://cxkl8d2rnilqo" path="res://menu.gd" id="1_lti8b"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vsb4k"]
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect"]
+process_mode = 3
+offset_right = 500.0
+offset_bottom = 600.0
+script = ExtResource("1_lti8b")
+
+[node name="ItemList" type="ItemList" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="ItemList"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.1
+offset_right = 32.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RESUME"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 28.0
+offset_right = 369.0
+offset_bottom = 73.0
+text = "GAME PAUSED"
+label_settings = SubResource("LabelSettings_vsb4k")
+horizontal_alignment = 1
+
+[connection signal="button_up" from="ItemList/Button" to="." method="_on_button_button_up"]

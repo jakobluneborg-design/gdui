@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4soertqy1beq"]
+
+[ext_resource type="Script" uid="uid://daui4cfudw6y5" path="res://popup_test.gd" id="1_nv0jf"]
+
+[node name="ColorRect" type="ColorRect"]
+offset_right = 800.0
+offset_bottom = 500.0
+script = ExtResource("1_nv0jf")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 500.0
+columns = 6
+
+[node name="Place" type="Button" parent="GridContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+text = "PLACE"
+
+[node name="Destroy" type="Button" parent="GridContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+text = "DESTROY"
+
+[connection signal="button_up" from="GridContainer/Place" to="." method="_on_place_button_up"]
+[connection signal="button_up" from="GridContainer/Destroy" to="." method="_on_destroy_button_up"]

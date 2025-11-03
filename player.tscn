@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8pi0xw2alomv"]
+
+[ext_resource type="Texture2D" uid="uid://13xqa04kv371" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://c44eh4rwgsqsr" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://c4soertqy1beq" path="res://popup-test.tscn" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://cvcbp4e3qiq12" path="res://menu.tscn" id="4_hqtel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(126, 127)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PlayerUI" type="Control" parent="."]
+z_index = 1
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Inventory" parent="PlayerUI" instance=ExtResource("3_i3pqv")]
+visible = false
+layout_mode = 0
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = 250.0
+
+[node name="Menu" parent="PlayerUI" instance=ExtResource("4_hqtel")]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -300.0
+offset_right = 250.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_onrkg")
